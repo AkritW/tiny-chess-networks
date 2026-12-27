@@ -1,0 +1,60 @@
+[project]
+name = "tiny-chess-networks"
+version = "0.1.0"
+description = "Tiny chess networks without explicit search: training, evaluation, ONNX export, and client-side browser demo."
+license = "Apache-2.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "chess>=1.11.2",
+    "tiny-chess-rust",
+    "numpy>=2.5.4",
+    "tensorboard>=2.21.0",
+    "torch==2.14.*",
+]
+
+[project.optional-dependencies]
+export = [
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "onnxscript>=0.2",
+]
+
+[tool.uv.sources]
+tiny-chess-rust = { workspace = true }
+
+# The Rust chess rules & feature encoder (`rust/`), built with maturin by `uv sync`.
+[tool.uv.workspace]
+members = ["rust"]
+
+[tool.uv.build-backend]
+module-name = "tiny_chess"
+module-root = ""
+
+[project.scripts]
+match = "tiny_chess.training.match:match_main"
+ladder = "tiny_chess.ladder:ladder_main"
+puzzles = "tiny_chess.puzzles:puzzles_main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<1.0.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+markers = [
+    "slow: a full training run (minutes); the fast suite skips it with -m \"not slow\"",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

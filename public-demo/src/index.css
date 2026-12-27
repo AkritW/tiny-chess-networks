@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --board-size: min(92vw, 72vh, 560px);
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+  --sq-last-light: #cdd26a;
+  --sq-last-dark: #aaa23a;
+  --sq-selected: rgba(47, 111, 78, 0.48);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sq-light: #e6d2b5;
+    --sq-dark: #9c7250;
+    --sq-last-light: #bfc45d;
+    --sq-last-dark: #9a9435;
+  }
+}

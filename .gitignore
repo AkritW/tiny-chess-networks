@@ -1,0 +1,24 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Rust build output
+rust/target/
+
+# Training runs & local datasets
+runs/
+/data/
+
+# Browser demo build output & deps
+public-demo/node_modules/
+public-demo/dist/
+public-demo/.vite/
+
+# OS / editor
+.DS_Store
+*.swp

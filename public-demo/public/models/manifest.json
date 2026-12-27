@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "defaultModelId": "123k",
+  "models": [
+    {
+      "id": "8k",
+      "name": "8k",
+      "file": "8k.onnx",
+      "weightsNonzero": 8499,
+      "weightsTotal": 31230,
+      "onnxBytes": 117636,
+      "dtype": "fp16",
+      "game": "chess-marks",
+      "ruleFeatures": [
+        "attacks",
+        "pins",
+        "moves",
+        "counts",
+        "material"
+      ],
+      "hasMarks": true,
+      "architecture": "d=40 \u00b7 1 block x 4 loops (momentum) \u00b7 attention head",
+      "subtitle": "1,371 round-robin Elo"
+    },
+    {
+      "id": "16k",
+      "name": "16k",
+      "file": "16k.onnx",
+      "weightsNonzero": 16498,
+      "weightsTotal": 83726,
+      "onnxBytes": 222660,
+      "dtype": "fp16",
+      "game": "chess-marks",
+      "ruleFeatures": [
+        "attacks",
+        "pins",
+        "moves",
+        "counts",
+        "material"
+      ],
+      "hasMarks": true,
+      "architecture": "d=72 \u00b7 1 block x 4 loops (momentum) \u00b7 attention head",
+      "subtitle": "1,440 round-robin Elo"
+    },
+    {
+      "id": "123k",
+      "name": "123k",
+      "file": "123k.onnx",
+      "weightsNonzero": 123204,
+      "weightsTotal": 609152,
+      "onnxBytes": 1385851,
+      "dtype": "fp16",
+      "game": "chess-marks",
+      "ruleFeatures": [
+        "attacks",
+        "pins",
+        "moves",
+        "counts",
+        "material"
+      ],
+      "hasMarks": true,
+      "architecture": "d=216 \u00b7 1 block x 16 loops (momentum) \u00b7 attention head",
+      "subtitle": "1,774 round-robin Elo"
+    },
+    {
+      "id": "979k",
+      "name": "979k",
+      "file": "979k.onnx",
+      "weightsNonzero": 978570,
+      "weightsTotal": 5065770,
+      "onnxBytes": 10373328,
+      "dtype": "fp16",
+      "game": "chess-marks",
+      "ruleFeatures": [
+        "attacks",
+        "pins",
+        "moves",
+        "counts",
+        "material"
+      ],
+      "hasMarks": true,
+      "architecture": "d=640 \u00b7 1 block x 24 loops (momentum) \u00b7 attention head",
+      "subtitle": "2,017 round-robin Elo \u00b7 Flagship"
+    }
+  ]
+}

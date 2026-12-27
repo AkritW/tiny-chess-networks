@@ -1,0 +1,19 @@
+game = "chess"
+seed = 0
+device = "cuda"
+
+[network]
+body = "square_transformer"
+d_model = 12
+heads = 4
+blocks = 3
+loops = 1
+rule_features = ["attacks", "pins", "moves", "counts", "material"]
+ffn_hidden = 21
+value_hidden = 0
+policy_head = "attention"
+
+[evaluation]
+games = 200
+opening_moves = 2
+compute_cap = 0

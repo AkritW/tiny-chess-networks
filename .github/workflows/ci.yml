@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra export
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -m "not slow"
+
+  browser-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: public-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: public-demo/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check Cloudflare Pages 25 MiB file limit
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          limit = 25 * 1024 * 1024
+          oversized = [p for p in Path("dist").rglob("*") if p.is_file() and p.stat().st_size >= limit]
+          assert not oversized, f"Files exceeding Cloudflare Pages 25 MiB limit: {oversized}"
+          PY

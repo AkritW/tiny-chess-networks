@@ -1,0 +1,180 @@
+{
+  "model_file": "demo-fixture-16k.onnx",
+  "game": "chess-marks",
+  "rule_features": [
+    "attacks",
+    "pins",
+    "moves",
+    "counts",
+    "material"
+  ],
+  "has_marks": true,
+  "weights_nonzero": 11406,
+  "cases": [
+    {
+      "id": "start",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [],
+      "expected_index": 288,
+      "expected_uci": "d2d3",
+      "expected_logit": 0.6267231106758118
+    },
+    {
+      "id": "after_e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e2e4"
+      ],
+      "expected_index": 288,
+      "expected_uci": "d7d6",
+      "expected_logit": 0.5673785209655762
+    },
+    {
+      "id": "italian_black",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
+      "expected_index": 82,
+      "expected_uci": "d8e7",
+      "expected_logit": 0.72468501329422
+    },
+    {
+      "id": "kiwipete_white",
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "moves": [],
+      "expected_index": 328,
+      "expected_uci": "e2a6",
+      "expected_logit": 0.6612698435783386
+    },
+    {
+      "id": "kiwipete_black",
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R b KQkq - 0 1",
+      "moves": [],
+      "expected_index": 99,
+      "expected_uci": "e8c8",
+      "expected_logit": 0.6086648106575012
+    },
+    {
+      "id": "ep_white",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e2e4",
+        "a7a6",
+        "e4e5",
+        "d7d5"
+      ],
+      "expected_index": 82,
+      "expected_uci": "d1e2",
+      "expected_logit": 0.7557772994041443
+    },
+    {
+      "id": "ep_pinned_white",
+      "fen": "8/8/8/K2pP2r/8/8/8/7k w - d6 0 1",
+      "moves": [],
+      "expected_index": 906,
+      "expected_uci": "a5b5",
+      "expected_logit": 0.34314754605293274
+    },
+    {
+      "id": "ep_pinned_black",
+      "fen": "7K/8/8/8/k2Pp2R/8/8/8 b - d3 0 1",
+      "moves": [],
+      "expected_index": 906,
+      "expected_uci": "a4b4",
+      "expected_logit": 0.34314754605293274
+    },
+    {
+      "id": "promo_white",
+      "fen": "1n1r4/2P5/8/8/8/8/8/4K2k w - - 0 1",
+      "moves": [],
+      "expected_index": 1482,
+      "expected_uci": "c7d8r",
+      "expected_logit": 0.7039491534233093
+    },
+    {
+      "id": "promo_black",
+      "fen": "4k2K/8/8/8/8/8/2p5/1N1R4 b - - 0 1",
+      "moves": [],
+      "expected_index": 1482,
+      "expected_uci": "c2d1r",
+      "expected_logit": 0.7039491534233093
+    },
+    {
+      "id": "double_check_white",
+      "fen": "4k3/8/8/8/4r3/8/5n2/4K3 w - - 0 1",
+      "moves": [],
+      "expected_index": 105,
+      "expected_uci": "e1d2",
+      "expected_logit": 0.36627504229545593
+    },
+    {
+      "id": "pins_both",
+      "fen": "r2qk2r/pb1n1ppp/1p2pn2/2bp4/2BP4/1P2PN2/PB1N1PPP/R2QK2R w KQkq - 0 1",
+      "moves": [
+        "c4b5",
+        "c5b4"
+      ],
+      "expected_index": 74,
+      "expected_uci": "d1c1",
+      "expected_logit": 0.7190685272216797
+    },
+    {
+      "id": "rep_mark_half_black",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "f3g1"
+      ],
+      "expected_index": 288,
+      "expected_uci": "d7d6",
+      "expected_logit": 0.6308901906013489
+    },
+    {
+      "id": "rep_mark_one_black",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1"
+      ],
+      "expected_index": 588,
+      "expected_uci": "f6e4",
+      "expected_logit": 0.5062739253044128
+    },
+    {
+      "id": "rep_mark_one_white",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e2e4",
+        "g8f6",
+        "g1f3",
+        "f6g8",
+        "f3g1",
+        "g8f6",
+        "g1f3",
+        "f6g8"
+      ],
+      "expected_index": 82,
+      "expected_uci": "d1e2",
+      "expected_logit": 0.6569840312004089
+    },
+    {
+      "id": "halfmove_85",
+      "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 85 60",
+      "moves": [],
+      "expected_index": 283,
+      "expected_uci": "d2f2",
+      "expected_logit": 0.27184680104255676
+    }
+  ]
+}

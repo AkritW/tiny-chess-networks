@@ -1,0 +1,24 @@
+[project]
+name = "tiny-chess-rust"
+version = "0.1.0"
+description = "Fast chess rules and neural-network input encoding backed by cozy-chess."
+license = "Apache-2.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["numpy>=2.5.4"]
+
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+module-name = "tiny_chess_rust"
+profile = "release"
+
+# Rebuild the extension whenever its Rust sources change, not only its version.
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+]

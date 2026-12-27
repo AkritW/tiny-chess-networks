@@ -1,0 +1,22 @@
+game = "chess"
+seed = 0
+device = "cuda"
+
+[network]
+body = "square_transformer"
+d_model = 640
+heads = 80
+blocks = 1
+loops = 24
+loop_signal = "later_passes"
+loop_dynamics = "momentum"
+rule_features = ["attacks", "pins", "moves", "counts", "material"]
+relative_keys = "shared"
+ffn_mult = 4
+value_hidden = 0
+policy_head = "attention"
+
+[evaluation]
+games = 200
+opening_moves = 2
+compute_cap = 0
