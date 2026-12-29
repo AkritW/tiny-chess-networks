@@ -5,6 +5,7 @@ These chess networks play each move in **one forward pass** without explicit sea
 - **Paper:** _(arXiv, at release)_
 - **Live Demo:** https://chess.akritw.com
 - **Weights:** https://huggingface.co/akritw/tiny-chess-networks
+- **Author:** [Akrit Woranithiphong](https://akritw.com)
 
 ## Models
 
