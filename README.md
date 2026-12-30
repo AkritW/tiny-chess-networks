@@ -2,7 +2,7 @@
 
 These chess networks play each move in **one forward pass** without explicit search. We include the code, training recipes, ONNX export, plus a browser demo.
 
-- **Paper:** _(arXiv, at release)_
+- **Paper:** https://arxiv.org/abs/2612.45989
 - **Live Demo:** https://chess.akritw.com
 - **Weights:** https://huggingface.co/akritw/tiny-chess-networks
 - **Author:** [Akrit Woranithiphong](https://akritw.com)
@@ -56,7 +56,15 @@ Dataset prep, teacher labeling, base/Stage-2 training (`configs/release/*.toml`)
 ## Citation
 
 ```bibtex
-% BibTeX entry will be added once the arXiv preprint is live.
+@misc{woranithiphong2026tinychessnetworksexplicit,
+  title={Tiny Chess Networks Without Explicit Search},
+  author={Akrit Woranithiphong},
+  year={2026},
+  eprint={2612.45989},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2612.45989},
+}
 ```
 
 ## License

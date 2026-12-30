@@ -9,7 +9,7 @@ export interface ProjectLinks {
 export const PROJECT_LINKS: ProjectLinks = {
   authorName: "Akrit Woranithiphong",
   authorUrl: "https://akritw.com",
-  paper: null,
+  paper: "https://arxiv.org/abs/2612.45989",
   code: "https://github.com/AkritW/tiny-chess-networks",
   weights: "https://huggingface.co/akritw/tiny-chess-networks",
 };

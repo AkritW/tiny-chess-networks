@@ -72,7 +72,7 @@ We put the 9 paper release configs in `configs/release/`. `scripts/distill_teach
 | Recipe | Paper model | Config | Total weights | Non-zero cap | Steps | LR | Precision |
 |---|---|---|---:|---:|---:|---:|---|
 | `5k-dense` | 5k looped dense | `configs/release/5k-dense.toml` | 4,982 | 4,982 | 234,000 | 0.032 | `fp32` |
-| `5k-pruned` | 5k looped pruned | `configs/release/5k-pruned.toml` | 14,150 | 5,000 | 234,000 | 0.032 | `fp32` |
+| `5k-pruned` | 5k looped pruned (weights not released) | `configs/release/5k-pruned.toml` | 14,150 | 5,000 | 234,000 | 0.032 | `fp32` |
 | `8k-plain` | 8k plain dense | `configs/release/8k-plain.toml` | 8,482 | 8,482 | 234,000 | 0.032 | `fp32` |
 | `8k-dense` | 8k looped dense | `configs/release/8k-dense.toml` | 8,482 | 8,482 | 234,000 | 0.032 | `fp32` |
 | `8k-pruned` | 8k looped pruned | `configs/release/8k-pruned.toml` | 31,150 | 8,499 | 234,000 | 0.032 | `fp32` |
